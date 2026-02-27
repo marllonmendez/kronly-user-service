@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  user-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: spring-user-service
+    container_name: spring-user-app
+    ports:
+      - "8081:8081"
+    environment:
+      - SERVER_PORT=8081
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/agenda
+      - SPRING_DATASOURCE_USERNAME=marlo
+      - SPRING_DATASOURCE_PASSWORD=admin123
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+#      - SPRING_RABBITMQ_ADDRESSES=amqps://azqpqdyi:riqgDhc3AnCGPZmuf77yRwXIY2ZoH0s6@jackal.rmq.cloudamqp.com/azqpqdyi
+#      - BROKER_QUEUE_EMAIL_NAME=fdjonivakimoxckt
+      - SPRING_RABBITMQ_HOST=host.docker.internal
+      - SPRING_RABBITMQ_PORT=5672
+      - SPRING_RABBITMQ_USERNAME=guest
+      - SPRING_RABBITMQ_PASSWORD=guest
+      - BROKER_QUEUE_EMAIL_NAME=fdjonivakimoxckt
+      - API_SECURITY_TOKEN_SECRET=c3x0HZXA+9ckL3/rOMJfOAWwnTCoVOwlQxNXylGQiNQ=
+      - EUREKA_URI=http://host.docker.internal:8761/eureka/
+    depends_on:
+      - db
+
+  db:
+    image: postgres:18
+    container_name: postgres-db-user
+    environment:
+      - POSTGRES_DB=agenda
+      - POSTGRES_USER=marlo
+      - POSTGRES_PASSWORD=admin123
+    ports:
+      - "5433:5432"
